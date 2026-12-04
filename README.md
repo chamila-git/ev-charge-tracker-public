@@ -48,3 +48,11 @@ Run python3 -m unittest discover -s tests -v and python3 -m py_compile reminder_
 ## Project background
 
 A public source edition of a personal charging tool, prepared for readers to explore its implementation. Configuration is specific to each installation.
+
+## Hosting outside Zo
+
+To use this project outside Zo, arrange hosting for the React frontend and a Hono-compatible backend. The session store currently reads and writes a local JSON file. A host with persistent writable storage can run it in that form.
+
+If your hosting platform has ephemeral filesystems or you want a separate database service, provision a hosted database and adapt the session read/write, locking and atomic-update code to use it. A database URL alone cannot replace the current file store. Keep passcodes, session secrets and database credentials in server-side configuration.
+
+The optional reminder worker currently uses the Zo API for Telegram delivery. Supply your own Zo access or replace its notify function with your chosen notification provider. The charging page and session APIs can operate without that worker.
